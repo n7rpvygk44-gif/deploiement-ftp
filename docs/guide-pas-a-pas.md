@@ -33,7 +33,7 @@ Le trajet des fichiers :
 GitHub (portfolio-dashboard, branche main)
         │  git clone / git pull          ← étape 1 du script
         ▼
-Mac : ~/Documents/portfolio-dashboard
+Mac : ~/Desktop/Académie/Portefolio/portfolio-dashboard
         │  git diff : quoi de neuf ?     ← étape 2 (partie facultative)
         ▼
 deployer.py ──FTPS──► Infomaniak : /portfolio   ← étapes 3 et 4
@@ -51,10 +51,10 @@ Il y a donc **deux dépôts** à ne pas confondre :
 1. Ouvre **GitHub Desktop**.
 2. Menu **File › Clone Repository…**
 3. Onglet **GitHub.com**, choisis `n7rpvygk44-gif/deploiement-ftp`.
-4. **Local Path** : `/Users/<ton nom>/Documents/deploiement-ftp`.
+4. **Local Path** : `/Users/<ton nom>/Desktop/Académie/Portefolio/deploiement-ftp`.
 5. Clique sur **Clone**.
 
-Tu as maintenant le dossier `Documents/deploiement-ftp` avec `deployer.py`, `config.exemple.ini`, `README.md` et ce guide.
+Tu as maintenant le dossier `Desktop/Académie/Portefolio/deploiement-ftp` avec `deployer.py`, `config.exemple.ini`, `README.md` et ce guide.
 
 ---
 
@@ -80,9 +80,9 @@ Le Terminal est l'application où l'on tape des commandes (Launchpad › Autres 
 Les trois commandes de base :
 
 ```bash
-pwd                          # « où suis-je ? » : affiche le dossier actuel
-ls                           # liste les fichiers du dossier actuel
-cd ~/Documents/deploiement-ftp   # « change directory » : va dans le dossier du script
+pwd                                              # « où suis-je ? » : affiche le dossier actuel
+ls                                               # liste les fichiers du dossier actuel
+cd ~/Desktop/Académie/Portefolio/deploiement-ftp   # « change directory » : va dans le dossier du script
 ```
 
 Après le `cd`, l'invite affiche `deploiement-ftp %` et `ls` doit montrer `deployer.py`. Si ce n'est pas le cas, ne va pas plus loin : vérifie le chemin du clone (étape 1).
@@ -104,7 +104,7 @@ Le modèle est déjà rempli pour Infomaniak. Vérifie seulement :
 [git]
 depot = https://github.com/n7rpvygk44-gif/portfolio-dashboard.git
 branche = main
-dossier_local = ~/Documents/portfolio-dashboard
+dossier_local = ~/Desktop/Académie/Portefolio/portfolio-dashboard
 
 [ftp]
 hote = jv581s.ftp.infomaniak.com
@@ -219,10 +219,10 @@ Si la page « Bienvenue » s'affiche encore : vide le cache du navigateur (Cmd +
 Le backoffice `/admin` a besoin d'un compte, rangé dans `data/admin.json`. Ce fichier contient l'**empreinte** du mot de passe (pas le mot de passe lui-même) : il ne va **jamais** sur GitHub (`.gitignore`). Sur alwaysdata, on le crée en SSH ; l'école ne donne que le FTP, donc on le crée **sur le Mac** et le script l'envoie.
 
 ```bash
-cd ~/Documents/portfolio-dashboard   # le dossier du portfolio (pas celui du script)
-php bin/create-admin.php             # demande un identifiant puis un mot de passe (12 caractères minimum)
-cd ~/Documents/deploiement-ftp       # retour dans le dossier du script
-python3 deployer.py                  # l'étape 6 envoie data/admin.json
+cd ~/Desktop/Académie/Portefolio/portfolio-dashboard   # le dossier du portfolio (pas celui du script)
+php bin/create-admin.php                             # demande un identifiant puis un mot de passe (12 caractères minimum)
+cd ~/Desktop/Académie/Portefolio/deploiement-ftp       # retour dans le dossier du script
+python3 deployer.py                                  # l'étape 6 envoie data/admin.json
 ```
 
 - `php` doit être installé (Homebrew : `brew install php`), c'est déjà le cas sur ton Mac.
@@ -239,7 +239,7 @@ Vérification : https://olivier.pizelle.mds-nantes.fr/admin affiche la page de c
 1. Une modification du site est fusionnée sur `main` sur GitHub.
 2. Terminal :
    ```bash
-   cd ~/Documents/deploiement-ftp
+   cd ~/Desktop/Académie/Portefolio/deploiement-ftp
    python3 deployer.py --essai     # je regarde ce qui va partir
    python3 deployer.py             # j'envoie
    ```
@@ -255,7 +255,7 @@ Pour voir tout le dialogue avec le serveur (dépannage) : `python3 deployer.py -
 
 | Message | Cause | Solution |
 |---|---|---|
-| `can't open file '/Users/…/deployer.py': No such file or directory` | Le Terminal n'est pas dans le dossier du script (tu étais dans `~`). | `cd ~/Documents/deploiement-ftp`, puis relance. |
+| `can't open file '/Users/…/deployer.py': No such file or directory` | Le Terminal n'est pas dans le dossier du script (tu étais dans `~`). | `cd ~/Desktop/Académie/Portefolio/deploiement-ftp`, puis relance. |
 | `le dépôt local est sur la branche « claude/… » au lieu de « main »` | GitHub Desktop était resté sur une branche de travail. | GitHub Desktop › Current Branch › `main`, puis relance. |
 | `le dépôt local contient des modifications non enregistrées` | Des fichiers du portfolio ont été modifiés sans commit. | Fais un commit ou *Discard changes* dans GitHub Desktop. |
 | `le fichier de configuration … config.ini est introuvable` | L'étape 4 n'a pas été faite. | `cp config.exemple.ini config.ini` |

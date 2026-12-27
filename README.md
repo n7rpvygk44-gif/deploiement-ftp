@@ -41,14 +41,14 @@ Si une des deux commandes propose d'installer les « outils de ligne de commande
 ## Configuration
 
 ```bash
-cd ~/Documents/deploiement-ftp       # aller dans le dossier du script
+cd ~/Desktop/Académie/Portefolio/deploiement-ftp       # aller dans le dossier du script
 cp config.exemple.ini config.ini     # copier le modèle de configuration
 open -e config.ini                   # l'ouvrir dans TextEdit pour le relire
 ```
 
 Les réglages importants de `config.ini` :
 
-- `[git]` : adresse du dépôt, branche (`main`), dossier local (`~/Documents/portfolio-dashboard`).
+- `[git]` : adresse du dépôt, branche (`main`), dossier local (`~/Desktop/Académie/Portefolio/portfolio-dashboard`).
 - `[ftp]` : hôte, identifiant, dossier distant (`/portfolio`), `chiffrement = oui`. Laisser `mot_de_passe` vide pour qu'il soit demandé à chaque fois.
 - `[envoi]` : fichiers à exclure, fichiers à protéger, suppression des fichiers effacés.
 
